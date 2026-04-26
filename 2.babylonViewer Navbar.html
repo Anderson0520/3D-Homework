@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>BabylonJS 導覽列與 VR</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.babylonjs.com/viewer/babylon.viewer.js"></script>
+    <script>
+        function loadit(modelUrl) {
+            if(modelUrl) {
+                let viewer = BabylonViewer.viewerManager.getViewerById('viewerID');
+                let temp = viewer.templateManager.getTemplate('navBar');
+                let param= temp._configuration;
+                param.params.hideVr=false;
+                param.params.disableOnFullscreen=true;
+                temp.updateParams(param);
+                viewer.loadModel(modelUrl)
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>導覽列與 VR (Navbar & VR)</h1>
+            <p>包含內建導覽列以及支援 VR 檢視模式</p>
+        </header>
+        <a href="index.html" class="back-btn">← 返回首頁</a>
+
+        <div class="viewer-wrapper">
+            <select onchange="loadit(this.value)">
+                <option value="">請選擇模型 (Select model)</option>
+                <option value="./models/monster.glb">怪物 (Monster)</option>
+                <option value="./models/ninja.glb">忍者 (Ninja)</option>
+                <option value="./models/vampire.glb">吸血鬼 (Vampire)</option>
+                <option value="./models/woman.glb">女子 (Woman)</option>
+            </select>
+            
+            <div class='viewerContainer'>
+                <babylon id="viewerID"><vr></vr></babylon>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
